@@ -3,9 +3,12 @@ Load documents into the Budger AI Assistant knowledge base.
 Run this script to populate the RAG system with your Cogent Infotech knowledge base.
 """
 
+import os
+os.environ["CHROMA_TELEMETRY_ENABLED"] = "false"  # <-- Add this line
+
+
 import asyncio
 import sys
-import os
 from pathlib import Path
 
 # Add current directory to path to import app

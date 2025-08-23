@@ -1,0 +1,9 @@
+[2025-08-12 11:10:15] [INFO] __main__: Vectorstore contains 168 documents.
+[2025-08-12 11:10:16] [INFO] __main__: Budger AI Assistant started with OpenAI RAG optimization
+[2025-08-12 11:10:16] [INFO] __main__: Active model: gpt-3.5-turbo
+[2025-08-12 11:10:16] [INFO] __main__: Real-time streaming enabled
+[2025-08-12 11:10:16] [INFO] __main__: Vectorstore contains 168 documents.
+[2025-08-12 11:11:57] [INFO] app: Vectorstore contains 168 documents.
+[2025-08-12 11:12:10] [ERROR] app: Error adding documents: HTTPSConnectionPool(host='openaipublic.blob.core.windows.net', port=443): Max retries exceeded with url: /encodings/cl100k_base.tiktoken (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x000002513F5A7B60>: Failed to resolve 'openaipublic.blob.core.windows.net' ([Errno 11001] getaddrinfo failed)"))
+[2025-08-12 11:12:27] [INFO] app: Vectorstore contains 168 documents.
+[2025-08-12 11:12:27] [ERROR] app: Error adding documents: HTTPSConnectionPool(host='openaipublic.blob.core.windows.net', port=443): Max retries exceeded with url: /encodings/cl100k_base.tiktoken (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x0000019A5A2BBB60>: Failed to resolve 'openaipublic.blob.core.windows.net' ([Errno 11001] getaddrinfo failed)"))

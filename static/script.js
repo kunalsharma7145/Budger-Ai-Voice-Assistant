@@ -150,42 +150,84 @@
       }
     }
 
-    function handleWebSocketMessage(data) {
-      const currentConvo = conversations[currentConvoIdx];
-      const lastMessage = currentConvo.messages[currentConvo.messages.length - 1];
-      
-      if (data.type === 'partial') {
-        // Update the streaming response
-        if (lastMessage && lastMessage.sender === 'ai' && lastMessage.isStreaming) {
-          lastMessage.text = data.full_response;
-          renderChat(currentConvoIdx);
+let spokenBuffer = ""; // Buffer to keep track of what is already spoken
+
+function handleWebSocketMessage(data) {
+  const currentConvo = conversations[currentConvoIdx];
+  const lastMessage = currentConvo.messages[currentConvo.messages.length - 1];
+
+  if (data.type === 'partial') {
+    if (lastMessage && lastMessage.sender === 'ai' && lastMessage.isStreaming) {
+      lastMessage.text = data.full_response;
+      renderChat(currentConvoIdx);
+
+      const newText = data.full_response.slice(spokenBuffer.length);
+
+      // Speak new sentence/phrase if complete
+      const sentenceEnd = /([.!?])\s+/g;
+      const sentences = newText.split(sentenceEnd);
+
+      // Combine sentence + delimiter
+      let outputChunks = [];
+      for (let i = 0; i < sentences.length - 1; i += 2) {
+        outputChunks.push(sentences[i] + sentences[i + 1]);
+      }
+
+      for (const chunk of outputChunks) {
+        if (chunk.trim().length > 0) {
+          spokenBuffer += chunk;
+          const utter = new SpeechSynthesisUtterance(chunk);
+          utter.lang = 'en-US';
+          utter.rate = 1.0;
+          utter.pitch = 1.0;
+          speechSynthesis.speak(utter);
         }
-      } else if (data.type === 'complete') {
-        // Finalize the response
-        if (lastMessage && lastMessage.sender === 'ai' && lastMessage.isStreaming) {
-          lastMessage.text = data.content;
-          lastMessage.isStreaming = false;
-          lastMessage.sources = data.sources;
-          renderChat(currentConvoIdx);
-          renderSidebar();
-          
-          // Speak the response
-          speakText(data.content);
-        }
-        isWaitingForResponse = false;
-        sendBtn.disabled = false;
-      } else if (data.type === 'error') {
-        // Handle error
-        if (lastMessage && lastMessage.sender === 'ai' && lastMessage.isStreaming) {
-          lastMessage.text = data.content;
-          lastMessage.isStreaming = false;
-          lastMessage.isError = true;
-          renderChat(currentConvoIdx);
-        }
-        isWaitingForResponse = false;
-        sendBtn.disabled = false;
       }
     }
+
+  } else if (data.type === 'complete') {
+    if (lastMessage && lastMessage.sender === 'ai' && lastMessage.isStreaming) {
+      lastMessage.text = data.content;
+      lastMessage.isStreaming = false;
+      lastMessage.sources = data.sources;
+      renderChat(currentConvoIdx);
+      renderSidebar();
+
+      // Speak any leftover part that wasn’t complete earlier
+      const leftover = data.content.slice(spokenBuffer.length).trim();
+      if (leftover.length > 0) {
+        const finalUtterance = new SpeechSynthesisUtterance(leftover);
+        finalUtterance.lang = 'en-US';
+        finalUtterance.rate = 1.0;
+        finalUtterance.pitch = 1.0;
+        finalUtterance.onend = () => {
+  isSpeaking = false;
+  if (continuousMode && !isListening) {
+    startListening();
+  }
+};
+speechSynthesis.speak(finalUtterance);
+
+      }
+    }
+
+    isWaitingForResponse = false;
+    sendBtn.disabled = false;
+    spokenBuffer = ""; // Reset for next message
+
+  } else if (data.type === 'error') {
+    if (lastMessage && lastMessage.sender === 'ai' && lastMessage.isStreaming) {
+      lastMessage.text = data.content;
+      lastMessage.isStreaming = false;
+      lastMessage.isError = true;
+      renderChat(currentConvoIdx);
+    }
+
+    isWaitingForResponse = false;
+    sendBtn.disabled = false;
+    spokenBuffer = "";
+  }
+}
 
     // HTTP API fallback
     async function sendMessageHTTP(message) {
@@ -259,12 +301,11 @@
     }
 
     function stopSpeaking() {
-      if (currentUtterance && speechSynthesis.speaking) {
-        speechSynthesis.cancel();
-        currentUtterance = null;
-        isSpeaking = false;
-      }
-    }
+  speechSynthesis.cancel();
+  sentenceQueue = [];
+  isSpeakingSentence = false;
+}
+
 
     function addTypingIndicator() {
       const typingRow = document.createElement('div');

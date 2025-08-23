@@ -1,0 +1,11 @@
+[2025-07-11 15:51:56] [INFO] __main__: Vectorstore contains 168 documents.
+[2025-07-11 15:51:57] [INFO] __main__: Budger AI Assistant started with OpenAI RAG optimization
+[2025-07-11 15:51:57] [INFO] __main__: Active model: gpt-3.5-turbo
+[2025-07-11 15:51:57] [INFO] __main__: Real-time streaming enabled
+[2025-07-11 15:51:57] [INFO] __main__: Vectorstore contains 168 documents.
+[2025-07-11 15:52:52] [ERROR] __main__: WebSocket error: name 'time' is not defined
+[2025-07-11 16:32:54] [INFO] __main__: WebSocket disconnected for session session_4mcu28tmh_1752229393562
+[2025-07-11 17:31:13] [INFO] __main__: WebSocket disconnected for session session_4mcu28tmh_1752229393562
+[2025-07-11 18:28:13] [INFO] __main__: WebSocket disconnected for session session_4mcu28tmh_1752229393562
+[2025-07-11 18:49:06] [INFO] __main__: WebSocket disconnected for session session_4mcu28tmh_1752229393562
+[2025-07-11 18:49:10] [INFO] __main__: WebSocket disconnected for session session_h5fvtsy2d_1752239946559

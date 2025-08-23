@@ -1,0 +1,15 @@
+[2025-07-26 23:28:09] [INFO] __main__: Vectorstore contains 168 documents.
+[2025-07-26 23:28:10] [INFO] __main__: Budger AI Assistant started with OpenAI RAG optimization
+[2025-07-26 23:28:10] [INFO] __main__: Active model: gpt-3.5-turbo
+[2025-07-26 23:28:10] [INFO] __main__: Real-time streaming enabled
+[2025-07-26 23:28:10] [INFO] __main__: Vectorstore contains 168 documents.
+[2025-07-26 23:31:24] [INFO] app: Vectorstore contains 168 documents.
+[2025-07-26 23:31:24] [INFO] app: Budger AI Assistant started with OpenAI RAG optimization
+[2025-07-26 23:31:24] [INFO] app: Active model: gpt-3.5-turbo
+[2025-07-26 23:31:24] [INFO] app: Real-time streaming enabled
+[2025-07-26 23:31:24] [INFO] app: Vectorstore contains 168 documents.
+[2025-07-26 23:32:56] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+[2025-07-26 23:32:57] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-26 23:33:07] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+[2025-07-26 23:33:09] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-26 23:33:35] [INFO] app: WebSocket disconnected for session session_nlbakzqjj_1753552952744

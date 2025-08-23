@@ -1,0 +1,65 @@
+[2025-07-10 09:21:26] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:21:26] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:21:26] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event CollectionGetEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:21:26] [INFO] app: Vectorstore contains 48 documents.
+[2025-07-10 09:21:33] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+[2025-07-10 09:21:33] [INFO] app: Added 12 document chunks to collection 'cogent_sales'
+[2025-07-10 09:23:57] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:23:57] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:23:57] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event CollectionGetEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:23:57] [INFO] app: Vectorstore contains 60 documents.
+[2025-07-10 09:24:00] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+[2025-07-10 09:24:00] [INFO] app: Added 12 document chunks to collection 'cogent_sales'
+[2025-07-10 09:25:59] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:25:59] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:25:59] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event CollectionGetEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:25:59] [INFO] app: Vectorstore contains 72 documents.
+[2025-07-10 09:26:01] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+[2025-07-10 09:26:01] [INFO] app: Added 12 document chunks to collection 'cogent_sales'
+[2025-07-10 09:27:38] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:27:38] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:27:38] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event CollectionGetEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:27:39] [INFO] app: Vectorstore contains 84 documents.
+[2025-07-10 09:27:40] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+[2025-07-10 09:27:41] [INFO] app: Added 12 document chunks to collection 'cogent_sales'
+[2025-07-10 09:28:33] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:28:33] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:28:33] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event CollectionGetEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:28:33] [INFO] app: Vectorstore contains 96 documents.
+[2025-07-10 09:28:35] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+[2025-07-10 09:28:36] [INFO] app: Added 12 document chunks to collection 'cogent_sales'
+[2025-07-10 09:30:07] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:30:07] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:30:07] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event CollectionGetEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:30:07] [INFO] app: Vectorstore contains 108 documents.
+[2025-07-10 09:30:09] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+[2025-07-10 09:30:10] [INFO] app: Added 12 document chunks to collection 'cogent_sales'
+[2025-07-10 09:45:55] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:45:55] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:45:55] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event CollectionGetEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:45:55] [INFO] app: Vectorstore contains 120 documents.
+[2025-07-10 09:45:57] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+[2025-07-10 09:45:58] [INFO] app: Added 12 document chunks to collection 'cogent_sales'
+[2025-07-10 09:58:11] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:58:11] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:58:11] [ERROR] chromadb.telemetry.product.posthog: Failed to send telemetry event CollectionGetEvent: capture() takes 1 positional argument but 3 were given
+[2025-07-10 09:58:12] [INFO] app: Vectorstore contains 132 documents.
+[2025-07-10 09:58:14] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+[2025-07-10 09:58:14] [INFO] app: Added 12 document chunks to collection 'cogent_sales'
+[2025-07-10 10:15:55] [INFO] app: Vectorstore contains 144 documents.
+[2025-07-10 10:17:33] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+[2025-07-10 10:21:12] [INFO] app: Vectorstore contains 156 documents.
+[2025-07-10 10:21:14] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+[2025-07-10 10:21:14] [INFO] app: Added 12 document chunks to collection 'cogent_sales'
+[2025-07-10 10:28:30] [INFO] __main__: Vectorstore contains 168 documents.
+[2025-07-10 10:28:30] [INFO] __main__: Budger AI Assistant started with OpenAI RAG optimization
+[2025-07-10 10:28:30] [INFO] __main__: Active model: gpt-3.5-turbo
+[2025-07-10 10:28:30] [INFO] __main__: Real-time streaming enabled
+[2025-07-10 10:28:30] [INFO] __main__: Vectorstore contains 168 documents.
+[2025-07-10 10:29:05] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+[2025-07-10 10:29:06] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-10 10:29:17] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+[2025-07-10 10:29:18] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-10 10:29:36] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/embeddings "HTTP/1.1 200 OK"
+[2025-07-10 10:29:37] [INFO] httpx: HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2025-07-10 10:58:19] [INFO] __main__: WebSocket disconnected for session session_a7hak5q94_1752123535925
