@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: budger-ai-voice-assistant
+    runtime: python
+    plan: free
+    repo: https://github.com/kunalsharma7145/Budger-Ai-Voice-Assistant
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.4
+      - key: OPENAI_API_KEY
+        sync: false

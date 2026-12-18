@@ -129,3 +129,15 @@ You can explore:
 🧠 Smart document memory powered by LangChain & ChromaDB
 
 Happy building! 🎉
+
+## Deploy to Render
+
+The repository includes a Render Blueprint in `render.yaml`. In Render, create a
+new Blueprint Instance from this repository and provide `OPENAI_API_KEY` when
+prompted. Render will install the runtime dependencies from `requirements.txt`,
+start the FastAPI app, and check `/health`.
+
+The Blueprint uses Render's free web-service plan for testing. Its filesystem is
+ephemeral, so SQLite account/chat changes and updates to the local Chroma index
+can be lost after a restart or redeploy. Use persistent storage or an external
+database/vector store before relying on this deployment for durable data.

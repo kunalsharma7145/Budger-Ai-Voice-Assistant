@@ -60,8 +60,6 @@ openai_api_key = os.getenv("OPENAI_API_KEY")
 if not openai_api_key:
     raise ValueError("OPENAI_API_KEY not found in environment variables")
 
-print("OPENAI API key loaded:", openai_api_key[:10], "****")
-
 # ───────────────────────────────────────────────
 # FastAPI App
 # ───────────────────────────────────────────────
