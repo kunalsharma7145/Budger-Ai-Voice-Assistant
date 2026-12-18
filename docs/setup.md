@@ -133,9 +133,11 @@ Happy building! 🎉
 ## Deploy to Render
 
 The repository includes a Render Blueprint in `render.yaml`. In Render, create a
-new Blueprint Instance from this repository and provide `OPENAI_API_KEY` when
-prompted. Render will install the runtime dependencies from `requirements.txt`,
-start the FastAPI app, and check `/health`.
+new Blueprint Instance from this repository. Render will install the runtime
+dependencies from `requirements.txt`, start the FastAPI app, and check `/health`.
+
+The app can start without `OPENAI_API_KEY`, but AI chat and document processing
+will be unavailable until you add a valid key as a Render environment secret.
 
 The Blueprint uses Render's free web-service plan for testing. Its filesystem is
 ephemeral, so SQLite account/chat changes and updates to the local Chroma index

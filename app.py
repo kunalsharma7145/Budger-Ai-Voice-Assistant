@@ -58,7 +58,7 @@ load_dotenv()
 openai_api_key = os.getenv("OPENAI_API_KEY")
 
 if not openai_api_key:
-    raise ValueError("OPENAI_API_KEY not found in environment variables")
+    logger.warning("OPENAI_API_KEY is not configured; AI features are unavailable.")
 
 # ───────────────────────────────────────────────
 # FastAPI App
@@ -441,8 +441,17 @@ Please provide a helpful and accurate response:"""
                 "response_time": time.time() - start_time
             }
 
-# Initialize optimized RAG system
-rag_system = OptimizedRAGSystem()
+# Initialize optimized RAG system when credentials are available.
+rag_system = OptimizedRAGSystem() if openai_api_key else None
+
+
+def require_rag_system() -> OptimizedRAGSystem:
+    if rag_system is None:
+        raise HTTPException(
+            status_code=503,
+            detail="AI features are unavailable because OPENAI_API_KEY is not configured.",
+        )
+    return rag_system
 
 # ───────────────────────────────────────────────
 # API Routes
@@ -458,16 +467,19 @@ def read_root():
 
 @app.get("/health")
 async def health_check():
+    ai_enabled = rag_system is not None
     return {
-        "status": "healthy",
-        "model": "gemini-1.5-flash",
+        "status": "healthy" if ai_enabled else "degraded",
+        "model": "gpt-3.5-turbo" if ai_enabled else None,
+        "ai_enabled": ai_enabled,
         "timestamp": datetime.now().isoformat()
     }
 
 @app.post("/chat", response_model=QueryResponse)
 async def chat_endpoint(request: QueryRequest):
     """Standard chat endpoint (non-streaming)"""
-    result = await rag_system.get_response(query=request.query, session_id=request.session_id)
+    system = require_rag_system()
+    result = await system.get_response(query=request.query, session_id=request.session_id)
     
     # Save to database
     conn = db_manager.get_connection()
@@ -490,8 +502,10 @@ async def chat_endpoint(request: QueryRequest):
 @app.post("/chat/stream")
 async def chat_stream_endpoint(request: QueryRequest):
     """Streaming chat endpoint"""
+    system = require_rag_system()
+
     async def generate():
-        async for chunk in rag_system.stream_response(request.query, request.session_id):
+        async for chunk in system.stream_response(request.query, request.session_id):
             yield f"data: {chunk}\n\n"
     
     return StreamingResponse(generate(), media_type="text/plain")
@@ -499,7 +513,8 @@ async def chat_stream_endpoint(request: QueryRequest):
 @app.post("/upload")
 async def upload_document(request: DocumentUploadRequest):
     """Upload and process documents"""
-    success = await rag_system.add_documents_async(
+    system = require_rag_system()
+    success = await system.add_documents_async(
         file_path="C:/Users/Asus/OneDrive/Desktop/TMU-interns-ai-voice-agent-gpt3.5-version/data/sales_ai_knowledgebase.pdf",
         collection_name=request.collection_name
     )
@@ -543,7 +558,7 @@ async def delete_session(session_id: str):
     """Clear session data"""
     if session_id in user_sessions:
         del user_sessions[session_id]
-    if session_id in rag_system.conversation_histories:
+    if rag_system is not None and session_id in rag_system.conversation_histories:
         del rag_system.conversation_histories[session_id]
     return {"message": f"Session {session_id} cleared."}
 
@@ -554,6 +569,15 @@ async def websocket_endpoint(websocket: WebSocket, session_id: str):
     active_connections.append(websocket)
     
     try:
+        if rag_system is None:
+            await websocket.send_text(json.dumps({
+                "type": "error",
+                "content": "AI features are unavailable because OPENAI_API_KEY is not configured."
+            }))
+            await websocket.close(code=1013)
+            active_connections.remove(websocket)
+            return
+
         while True:
             data = await websocket.receive_text()
             data_json = json.loads(data)
@@ -581,7 +605,8 @@ async def websocket_endpoint(websocket: WebSocket, session_id: str):
 @app.get("/debug/context")
 async def debug_context(query: str):
     """Debug endpoint to see what context is returned for a query."""
-    context_texts, sources = await rag_system.get_context_documents(query)
+    system = require_rag_system()
+    context_texts, sources = await system.get_context_documents(query)
     return {"context_texts": context_texts, "sources": sources, "count": len(context_texts)}
 
 # ───────────────────────────────────────────────
@@ -590,10 +615,11 @@ async def debug_context(query: str):
 
 @app.on_event("startup")
 async def startup_event():
-    logger.info("Budger AI Assistant started with OpenAI RAG optimization")
-    logger.info(f"Active model: gpt-3.5-turbo")
-    logger.info("Real-time streaming enabled")
-    rag_system.log_vectorstore_stats()
+    logger.info("Budger AI Assistant started")
+    if rag_system is not None:
+        logger.info("Active model: gpt-3.5-turbo")
+        logger.info("Real-time streaming enabled")
+        rag_system.log_vectorstore_stats()
 
 if __name__ == "__main__":
     import uvicorn
